@@ -284,6 +284,28 @@
     .focus-card { grid-template-columns: 1fr; }
     .grid-2 { grid-template-columns: 1fr; }
   }
+
+  .shloka-block {
+    margin: 10px 0; padding: 12px 14px;
+    border-left: 3.5px solid var(--gold);
+    background: var(--gold-soft);
+    border-radius: 0 12px 12px 0;
+  }
+  .shloka-title { font-weight: 700; font-size: 0.92rem; color: var(--vermilion); margin-bottom: 6px; }
+  .shloka-line { margin: 4px 0; font-size: 0.88rem; line-height: 1.68; }
+  .shloka-tag {
+    display: inline-block; font-size: 0.68rem; font-weight: 700;
+    padding: 1px 6px; border-radius: 6px; margin-right: 6px;
+    background: var(--surface-solid); color: var(--gold); border: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .shloka-meaning { font-size: 0.8rem; color: var(--muted); margin-top: 6px; font-style: italic; }
+  .save-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.72rem; font-weight: 600; color: var(--tulsi);
+    background: var(--tulsi-soft); padding: 3px 9px; border-radius: 999px;
+  }
+
 </style>
 </head>
 <body>
@@ -295,7 +317,7 @@
         <img src="data:image/jpeg;base64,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" alt="NityaPath Icon" />
         <div>
           <h1 id="app-title">NityaPath • ବୈଦିକ ଦିନଚର୍ଯ୍ୟା</h1>
-          <p id="app-subtitle">NEXORA AI • PROJ-001 • Offline-First PWA</p>
+          <p id="app-subtitle">NEXORA AI • PROJ-001 • v1.1 Offline-First PWA</p>
         </div>
       </div>
       <div class="controls">
@@ -421,7 +443,7 @@
   <!-- TAB: PROGRESS -->
   <section id="tab-progress" class="hidden">
     <div class="card">
-      <h2 id="prog-heading">ଦୈନିକ ପ୍ରଗତି ଓ ବ୍ୟାକଅପ୍</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;"><h2 id="prog-heading" style="margin:0;">ଦୈନିକ ପ୍ରଗତି ଓ ବ୍ୟାକଅପ୍</h2><span class="save-badge">● Saved automatically on this device</span></div>
       <div id="chapter-bars"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
         <button class="btn-primary" onclick="exportBackup()">⬇ Export JSON Backup</button>
@@ -666,7 +688,11 @@ function updateUI() {
     const repHtml = t.repKey
       ? `<div class="inline-tools"><div class="mini-counter"><button onclick="adjustRep('${t.repKey}', -5)">−</button><span>${t.repKey === "pushups" ? (isOr ? "ଦଣ୍ଡ" : "Pushups") : (isOr ? "ବୈଠକ" : "Squats")}: ${day[t.repKey] || 0}/${t.repTarget}</span><button onclick="adjustRep('${t.repKey}', 5)">+</button></div></div>`
       : "";
-    const shlokaHtml = t.shloka ? `<div class="task-shloka sanskrit">${t.shloka}</div>` : "";
+    const shlokaMap = { m2: "kar_darshan", m3: "bhoomi", m9: "snana", s1: "shikha", s4: "surya", s5: "tulsi", d2: "prasada", n4: "narasimha" };
+    const matchedShloka = shlokaMap[t.id] ? SHLOKA_LIBRARY.find(x => x.id === shlokaMap[t.id]) : null;
+    const shlokaHtml = matchedShloka
+      ? `<div class="task-shloka"><div class="sanskrit" style="font-size:0.82rem;">${matchedShloka.sa}</div><div style="font-size:0.8rem;margin-top:3px;"><strong>ଓଡ଼ିଆ:</strong> ${matchedShloka.or}</div><div style="font-size:0.77rem;color:var(--muted);margin-top:2px;"><strong>EN:</strong> ${matchedShloka.en}</div></div>`
+      : "";
     return `<div class="task-card ${isDone ? "done" : ""}">
       <button class="task-check" onclick="toggleTask('${t.id}')" aria-label="Toggle task">${isDone ? "✓" : ""}</button>
       <div class="task-body">
@@ -686,6 +712,7 @@ function updateUI() {
   document.getElementById("round-target").value = String(state.japaTarget);
   document.getElementById("japa-bead").textContent = state.japaBead;
   document.getElementById("japa-round-label").textContent = `Round ${day.japaRounds || 0} / ${state.japaTarget}`;
+  if (state.activeTab === "reader") { const rc = document.getElementById("reader-content"); if (rc && rc.innerHTML.includes("shloka-block")) rc.innerHTML = renderShlokasHtml(); }
 }
 
 function saveJapaState() {
@@ -783,6 +810,140 @@ function selectPrakriti(p) {
 }
 
 // Reader content
+const SHLOKA_LIBRARY = [
+  {
+    id: "kar_darshan",
+    title_or: "କର ଦର୍ଶନ (Kar Darshan)",
+    title_en: "Kar Darshan (Palm Viewing)",
+    sa: "कराग्रे वसते लक्ष्मीः करमध्ये सरस्वती । करमूले तु गोविन्दः प्रभाते करदर्शनम् ॥",
+    or: "କରାଗ୍ରେ ବସତେ ଲକ୍ଷ୍ମୀଃ କରମଧ୍ୟେ ସରସ୍ୱତୀ । କରମୂଳେ ତୁ ଗୋବିନ୍ଦଃ ପ୍ରଭାତେ କରଦର୍ଶନମ୍ ॥",
+    en: "Karagre vasate Lakshmih, karamadhye Saraswati | Karamule tu Govindah, prabhate karadarshanam ||",
+    meaning_or: "ହାତର ଅଗ୍ରଭାଗରେ ମାଆ ଲକ୍ଷ୍ମୀ, ମଧ୍ୟରେ ସରସ୍ୱତୀ ଓ ମୂଳରେ ଶ୍ରୀଗୋବିନ୍ଦ ବାସ କରନ୍ତି; ପ୍ରଭାତରେ ପାପୁଲି ଦର୍ଶନ କରିବା ଉଚିତ।",
+    meaning_en: "At the tips of the hands resides Lakshmi, in the middle Saraswati, and at the base Govinda; behold your palms at dawn."
+  },
+  {
+    id: "bhoomi",
+    title_or: "ପାଦ ସ୍ପର୍ଶ / ଭୂମି ପ୍ରଣାମ",
+    title_en: "Bhoomi Pranam (Earth Prayer)",
+    sa: "समुद्रवसने देवि पर्वतस्तनमण्डले । विष्णुपत्नि नमस्तुभ्यं पादस्पर्शं क्षमस्व मे ॥",
+    or: "ସମୁଦ୍ରବସନେ ଦେବି ପର୍ବତସ୍ତନମଣ୍ଡଳେ । ବିଷ୍ଣୁପତ୍ନି ନମସ୍ତୁଭ୍ୟଂ ପାଦସ୍ପର୍ଶଂ କ୍ଷମସ୍ୱ ମେ ॥",
+    en: "Samudra-vasane devi parvata-stana-mandale | Vishnu-patni namastubhyam pada-sparsham kshamasva me ||",
+    meaning_or: "ହେ ସମୁଦ୍ରରୂପୀ ବସ୍ତ୍ର ଓ ପର୍ବତମଣ୍ଡଳଯୁକ୍ତା ଦେବୀ ବିଷ୍ଣୁପତ୍ନୀ! ତୁମକୁ ନମସ୍କାର, ମୋର ପାଦସ୍ପର୍ଶକୁ କ୍ଷମା କର।",
+    meaning_en: "O Goddess Earth, clothed by oceans and adorned with mountains, consort of Lord Vishnu, I bow to you—please forgive the touch of my feet."
+  },
+  {
+    id: "snana",
+    title_or: "ସପ୍ତନଦୀ ସ୍ନାନ ମନ୍ତ୍ର",
+    title_en: "Saptanadi Snana (Bath Mantra)",
+    sa: "गङ्गे च यमुने चैव गोदावरि सरस्वति । नर्मदे सिन्धु कावेरि जलेऽस्मिन् सन्निधिं कुरु ॥",
+    or: "ଗଙ୍ଗେ ଚ ଯମୁନେ ଚୈବ ଗୋଦାବରି ସରସ୍ୱତି । ନର୍ମଦେ ସିନ୍ଧୁ କାବେରି ଜଳେଽସ୍ମିନ୍ ସନ୍ନିଧିଂ କୁରୁ ॥",
+    en: "Gange cha Yamune chaiva Godavari Saraswati | Narmade Sindhu Kaveri jale'smin sannidhim kuru ||",
+    meaning_or: "ହେ ଗଙ୍ଗା, ଯମୁନା, ଗୋଦାବରୀ, ସରସ୍ୱତୀ, ନର୍ମଦା, ସିନ୍ଧୁ ଓ କାବେରୀ! ଏହି ସ୍ନାନ ଜଳରେ ସନ୍ନିହିତ ହୁଅନ୍ତୁ।",
+    meaning_en: "O sacred rivers Ganga, Yamuna, Godavari, Saraswati, Narmada, Sindhu, and Kaveri, please sanctify this bathing water with your presence."
+  },
+  {
+    id: "shikha",
+    title_or: "ଶିଖା ବନ୍ଧନ ମନ୍ତ୍ର",
+    title_en: "Shikha Bandhan Mantra",
+    sa: "चिद्रूपिणि महामाये दिव्यतेजः समन्विते । तिष्ठ देवि शिखामध्ये तेजोवृद्धिं कुरुष्व मे ॥",
+    or: "ଚିଦ୍ରୂପିଣି ମହାମାୟେ ଦିବ୍ୟତେଜଃ ସମନ୍ୱିତେ । ତିଷ୍ଠ ଦେବି ଶିଖାମଧ୍ୟେ ତେଜୋବୃଦ୍ଧିଂ କୁରୁଷ୍ୱ ମେ ॥",
+    en: "Chidrupini mahamaye divya-tejah samanvite | Tishtha devi shikha-madhye tejo-vriddhim kurushva me ||",
+    meaning_or: "ହେ ଚିଦ୍ରୂପିଣୀ ମହାମାୟା! ମୋର ଶିଖାମଧ୍ୟରେ ଅବସ୍ଥାନ କରି ମୋର ତେଜ ଓ ବୁଦ୍ଧି ବୃଦ୍ଧି କରନ୍ତୁ।",
+    meaning_en: "O divine radiant power, abide within my shikha and increase my spiritual clarity and strength."
+  },
+  {
+    id: "surya",
+    title_or: "ସୂର୍ଯ୍ୟ ଅର୍ଘ୍ୟ ମନ୍ତ୍ର",
+    title_en: "Surya Arghya Mantra",
+    sa: "ॐ भूर्भुवः स्वः तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि धियो यो नः प्रचोदयात् ॥",
+    or: "ଓଁ ଭୂର୍ଭୁବଃ ସ୍ୱଃ ତତ୍ସବିତୁର୍ବରେଣ୍ୟଂ ଭର୍ଗୋ ଦେବସ୍ୟ ଧୀମହି ଧିୟୋ ୟୋ ନଃ ପ୍ରଚୋଦୟାତ୍ ॥",
+    en: "Om Bhur Bhuvah Svah, Tat Savitur Varenyam | Bhargo Devasya Dhimahi, Dhiyo Yo Nah Prachodayat ||",
+    meaning_or: "ସେହି ସର୍ବଶ୍ରେଷ୍ଠ ସୂର୍ଯ୍ୟଦେବଙ୍କ ଦିବ୍ୟ ତେଜକୁ ଆମେ ଧ୍ୟାନ କରୁ; ସେ ଆମର ବୁଦ୍ଧିକୁ ସତ୍‌ମାର୍ଗରେ ପ୍ରେରଣା ଦିଅନ୍ତୁ।",
+    meaning_en: "We meditate on the radiant glory of the Supreme Creator; may that divine light illuminate and guide our intellect."
+  },
+  {
+    id: "tulsi",
+    title_or: "ତୁଳସୀ ପ୍ରଣାମ ମନ୍ତ୍ର",
+    title_en: "Tulsi Pranam Mantra",
+    sa: "वृन्दायै तुलसीदेव्यै प्रियायै केशवस्य च । विष्णुभक्तिप्रदे देवि सत्यवत्यै नमो नमः ॥",
+    or: "ବୃନ୍ଦାୟୈ ତୁଳସୀଦେବ୍ୟୈ ପ୍ରିୟାୟୈ କେଶବସ୍ୟ ଚ । ବିଷ୍ଣୁଭକ୍ତିପ୍ରଦେ ଦେବି ସତ୍ୟବତ୍ୟୈ ନମୋ ନମଃ ॥",
+    en: "Vrindayai Tulasi-devyai priyayai Keshavasya cha | Vishnu-bhakti-prade devi satyavatyai namo namah ||",
+    meaning_or: "କେଶବଙ୍କ ପ୍ରିୟା ଓ ବିଷ୍ଣୁଭକ୍ତି ପ୍ରଦାୟିନୀ ହେ ବୃନ୍ଦା ତୁଳସୀ ଦେବୀ! ତୁମକୁ ବାରମ୍ବାର ପ୍ରଣାମ।",
+    meaning_en: "I offer repeated obeisances to Vrinda, Goddess Tulasi, dear to Lord Keshava, who bestows devotion to Lord Vishnu."
+  },
+  {
+    id: "prasada",
+    title_or: "ଭୋଜନ ପ୍ରସାଦ ମନ୍ତ୍ର (ଗୀତା ୧୫.୧୪)",
+    title_en: "Prasada Mantra (Gita 15.14)",
+    sa: "अहं वैश्वानरो भूत्वा प्राणिनां देहमाश्रितः । प्राणापानसमायुक्तः पचाम्यन्नं चतुर्विधम् ॥",
+    or: "ଅହଂ ବୈଶ୍ୱାନରୋ ଭୂତ୍ୱା ପ୍ରାଣିନାଂ ଦେହମାଶ୍ରିତଃ । ପ୍ରାଣାପାନସମାଯୁକ୍ତଃ ପଚାମ୍ୟନ୍ନଂ ଚତୁର୍ବିଧମ୍ ॥",
+    en: "Aham vaishvanaro bhutva praninam deham ashritah | Pranapana-samayuktah pachamy annam chatur-vidham ||",
+    meaning_or: "ମୁଁ ବୈଶ୍ୱାନର ଅଗ୍ନି ରୂପେ ପ୍ରାଣୀମାନଙ୍କ ଶରୀରରେ ରହି ପ୍ରାଣ-ଅପାନ ବାୟୁ ସହିତ ଚାରି ପ୍ରକାର ଅନ୍ନ ପାଚନ କରେ।",
+    meaning_en: "I become the fire of digestion in the bodies of all living beings, and joined with incoming and outgoing breath, I digest the four kinds of food."
+  },
+  {
+    id: "guru",
+    title_or: "ଗୁରୁ ବନ୍ଦନା",
+    title_en: "Guru Vandana",
+    sa: "ॐ अज्ञान तिमिरान्धस्य ज्ञानाञ्जन शलाकया । चक्षुरुन्मीलितं येन तस्मै श्री गुरवे नमः ॥",
+    or: "ଓଁ ଅଜ୍ଞାନ ତିମିରାନ୍ଧସ୍ୟ ଜ୍ଞାନାଞ୍ଜନ ଶଳାକୟା । ଚକ୍ଷୁରୁନ୍ମୀଳିତଂ ଯେନ ତସ୍ମୈ ଶ୍ରୀ ଗୁରବେ ନମଃ ॥",
+    en: "Om ajnana-timirandhasya jnananjana-shalakaya | Chakshur unmilitam yena tasmai Shri Gurave namah ||",
+    meaning_or: "ଯିଏ ଜ୍ଞାନରୂପୀ ଅଞ୍ଜନ ଶଳାକାରେ ମୋର ଅଜ୍ଞାନରୂପୀ ଅନ୍ଧକାରକୁ ଦୂର କରି ଚକ୍ଷୁ ଖୋଲିଦେଇଛନ୍ତି, ସେହି ଶ୍ରୀଗୁରୁଙ୍କୁ ପ୍ରଣାମ।",
+    meaning_en: "I bow to that spiritual teacher who opened my eyes, blinded by the darkness of ignorance, with the torchlight of knowledge."
+  },
+  {
+    id: "mangala",
+    title_or: "ମଙ୍ଗଳାଚରଣ (ନାରାୟଣ ନମସ୍କାର)",
+    title_en: "Mangalacharana",
+    sa: "नारायणं नमस्कृत्य नरं चैव नरोत्तमम् । देवीं सरस्वतीं व्यासं ततो जयमुदीरयेत् ॥",
+    or: "ନାରାୟଣଂ ନମସ୍କୃତ୍ୟ ନରଂ ଚୈବ ନରୋତ୍ତମମ୍ । ଦେବୀଂ ସରସ୍ୱତୀଂ ବ୍ୟାସଂ ତତୋ ଜୟମୁଦୀରୟେତ୍ ॥",
+    en: "Narayanam namaskritya naram chaiva narottamam | Devim Saraswatim Vyasam tato jayam udirayet ||",
+    meaning_or: "ନାରାୟଣ, ନରୋତ୍ତମ ନର, ଦେବୀ ସରସ୍ୱତୀ ଓ ବେଦବ୍ୟାସଙ୍କୁ ପ୍ରଣାମ କରି ଶାସ୍ତ୍ର ପାଠ ଆରମ୍ଭ କରିବା ଉଚିତ।",
+    meaning_en: "Before reciting sacred scriptures, one should offer respectful obeisances to Narayana, Nara-Narayana, Goddess Saraswati, and Vyasadeva."
+  },
+  {
+    id: "narasimha",
+    title_or: "ନୃସିଂହ ସ୍ତୁତି (ରାତ୍ରି ବନ୍ଦନ)",
+    title_en: "Narasimha Stuti (Night Prayer)",
+    sa: "उग्रं वीरं महाविष्णुं ज्वलन्तं सर्वतोमुखम् । नृसिंहं भीषणं भद्रं मृत्युमृत्युं नमाम्यहम् ॥",
+    or: "ଉଗ୍ରଂ ବୀରଂ ମହାବିଷ୍ଣୁଂ ଜ୍ୱଳନ୍ତଂ ସର୍ବତୋମୁଖମ୍ । ନୃସିଂହଂ ଭୀଷଣଂ ଭଦ୍ରଂ ମୃତ୍ୟୁମୃତ୍ୟୁଂ ନମାମ୍ୟହମ୍ ॥",
+    en: "Ugram viram maha-vishnum jvalantam sarvato-mukham | Nrisimham bhishanam bhadram mrityu-mrityum namamy aham ||",
+    meaning_or: "ମହାବୀର, ସର୍ବବ୍ୟାପୀ, ଭକ୍ତଙ୍କ ପାଇଁ ମଙ୍ଗଳମୟ ଓ ମୃତ୍ୟୁର ମଧ୍ୟ ମୃତ୍ୟୁ ସ୍ୱରୂପ ଶ୍ରୀନୃସିଂହଦେବଙ୍କୁ ପ୍ରଣାମ।",
+    meaning_en: "I bow to Lord Nrisimha—fierce and heroic, radiant in all directions, auspicious to devotees, and the conqueror of death itself."
+  }
+];
+
+let shlokaScript = "all"; // all | or | en | sa
+
+function setShlokaScript(mode) {
+  shlokaScript = mode;
+  showReaderSection("shlokas");
+}
+
+function renderShlokasHtml() {
+  const isOr = state.lang === "or";
+  const filters = `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px;">
+      <button class="pill-btn ${shlokaScript === 'all' ? 'active' : ''}" onclick="setShlokaScript('all')">All Scripts</button>
+      <button class="pill-btn ${shlokaScript === 'or' ? 'active' : ''}" onclick="setShlokaScript('or')">ଓଡ଼ିଆ</button>
+      <button class="pill-btn ${shlokaScript === 'en' ? 'active' : ''}" onclick="setShlokaScript('en')">English</button>
+      <button class="pill-btn ${shlokaScript === 'sa' ? 'active' : ''}" onclick="setShlokaScript('sa')">संस्कृत</button>
+    </div>`;
+  const blocks = SHLOKA_LIBRARY.map(s => {
+    const showSa = shlokaScript === "all" || shlokaScript === "sa";
+    const showOr = shlokaScript === "all" || shlokaScript === "or";
+    const showEn = shlokaScript === "all" || shlokaScript === "en";
+    return `<div class="shloka-block">
+      <div class="shloka-title">${isOr ? s.title_or : s.title_en}</div>
+      ${showSa ? `<div class="shloka-line sanskrit"><span class="shloka-tag">सं</span>${s.sa}</div>` : ""}
+      ${showOr ? `<div class="shloka-line"><span class="shloka-tag">ଓ</span>${s.or}</div>` : ""}
+      ${showEn ? `<div class="shloka-line"><span class="shloka-tag">EN</span>${s.en}</div>` : ""}
+      <div class="shloka-meaning"><strong>${isOr ? "ଅର୍ଥ:" : "Meaning:"}</strong> ${isOr ? s.meaning_or : s.meaning_en}</div>
+    </div>`;
+  }).join("");
+  return filters + blocks;
+}
+
 function showReaderSection(sec, btnEl) {
   if (btnEl) {
     btnEl.parentElement.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
@@ -790,12 +951,7 @@ function showReaderSection(sec, btnEl) {
   }
   const el = document.getElementById("reader-content");
   if (sec === "shlokas") {
-    el.innerHTML = `
-      <div class="task-shloka sanskrit"><strong>Kar Darshan (କର ଦର୍ଶନ):</strong><br/>कराग्रे वसते लक्ष्मीः करमध्ये सरस्वती । करमूले तु गोविन्दः प्रभाते करदर्शनम् ॥</div>
-      <div class="task-shloka sanskrit" style="margin-top:10px;"><strong>Bhoomi Pranam (ପାଦ ସ୍ପର୍ଶ):</strong><br/>समुद्रवसने देवि पर्वतस्तनमण्डले । विष्णुपत्नि नमस्तुभ्यं पादस्पर्शं क्षमस्व मे ॥</div>
-      <div class="task-shloka sanskrit" style="margin-top:10px;"><strong>Saptanadi Snana Mantra (ସ୍ନାନ ମନ୍ତ୍ର):</strong><br/>गङ्गे च यमुने चैव गोदावरि सरस्वति । नर्मदे सिन्धु कावेरि जलेऽस्मिन् सन्निधिं कुरु ॥</div>
-      <div class="task-shloka sanskrit" style="margin-top:10px;"><strong>Prasada Mantra (Gita 15.14):</strong><br/>अहं वैश्वानरो भूत्वा प्राणिनां देहमाश्रितः । प्राणापानसमायुक्तः पचाम्यन्नं चतुर्विधम् ॥</div>
-      <div class="task-shloka sanskrit" style="margin-top:10px;"><strong>Guru Vandana:</strong><br/>ॐ अज्ञान तिमिरान्धस्य ज्ञानाञ्जन शलाकया । चक्षुरुन्मीलितं येन तस्मै श्री गुरवे नमः ॥</div>`;
+    el.innerHTML = renderShlokasHtml();
   } else if (sec === "offerings") {
     el.innerHTML = `<table><thead><tr><th>Deity</th><th>Favourite</th><th>Prohibited</th></tr></thead><tbody>
       <tr><td><strong>Vishnu / Krishna</strong></td><td>Tulsi, yellow flowers, sandalwood</td><td>Akshata (broken rice), Ketaki</td></tr>
