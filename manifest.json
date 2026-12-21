@@ -1,7 +1,7 @@
 {
-  "name": "NityaPath • ବୈଦିକ ଦିନଚର୍ଯ୍ୟା",
+  "name": "NityaPath v2.0 • ବୈଦିକ ଦିନଚର୍ଯ୍ୟା ও ବ୍ରହ୍ମଚର୍ଯ୍ୟା",
   "short_name": "NityaPath",
-  "description": "Offline-first bilingual Odia-English Vedic Dincharya routine tracker, Japa counter, timers, and shloka reader.",
+  "description": "Offline-first personalized Vedic Dincharya & Brahmacharya PWA (4:30 AM timetable, 108 Strong tracker, 4160-week Akhanda chart, Japa counter, urge-reset protocols, and PIN-locked vault).",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
